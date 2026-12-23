@@ -289,8 +289,8 @@ export function Docs() {
         <p>
           Base mainnet · Chain 8453 · Primus AlphaNet. Only this deployment is
           configured. Data comes from PublicNode or Base public RPC. Snapshots
-          are cached briefly and refreshed each minute. Recent blocks may
-          reorganize.
+          are cached briefly. Live ranges refresh every 20 seconds in visible
+          tabs. Recent blocks may reorganize.
         </p>
         <Link href={explorer + "address/" + task}>Task · {task}</Link>
         <p>

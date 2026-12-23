@@ -123,7 +123,7 @@ function Chart({ s }: { s: Snap }) {
 }
 export function Overview({ s, rev }: { s: Snap; rev: number }) {
   const { submits, reports, counts } = aggregate(s);
-  const [view, set] = useState(s.rows.length ? "current" : "history");
+  const [view, set] = useState("current");
   const history = useData("incident:" + rev);
   const chart = view === "history" ? history.s : s;
   return (
@@ -162,7 +162,7 @@ export function Overview({ s, rev }: { s: Snap; rev: number }) {
               value={view}
               onChange={(e) => set(e.target.value)}
             >
-              <option value="current">Selected blocks</option>
+              <option value="current">Live · Selected blocks</option>
               <option value="history">Historical · Dec 22</option>
             </select>
           </div>

@@ -35,13 +35,13 @@ flowchart LR
   A --> H[Browser only JS SDK]
 ```
 
-The API uses fixed endpoints, checks chain ID 8453 and limits log responses to 5,000 entries. Requests time out individually after 4.4 seconds. On failure the reader backs off and tries the second provider. In-process cache entries last 25 seconds with up to 50 keys. Shared HTTP cache lifetime is 20 seconds. The visible tab refreshes every minute. Inspect the block timestamp before relying on a snapshot.
+The API uses fixed endpoints, checks chain ID 8453 and limits log responses to 5,000 entries. Requests time out individually after 4.4 seconds. On failure the reader backs off and tries the second provider. Live ranges use a 5-second in-process cache and no HTTP storage. Other queries use 25 seconds in memory and 20 seconds in shared HTTP cache. The cache holds up to 50 keys. Visible tabs refresh live ranges every 20 seconds and on return, skipping overlapping requests. Inspect the block timestamp before relying on a snapshot.
 
 ## Evidence boundaries
 
 - [Deployment](https://github.com/primus-labs/primus-network-startup) · [Task on Base](https://basescan.org/address/0x151cb5eD5D10A42B607bB172B27BDF6F884b9707) · [ITask events](https://github.com/primus-labs/network-contracts/blob/main/src/interfaces/ITask.sol)
 - [Selection diagnostic](https://github.com/primus-labs/network-contracts/pull/1) reads nodeContract and calls selectNodes for one node from Task via eth_call. Only an explicit insufficient-node revert receives that label. Success is a single sample. The registry can change between blocks.
-- [Historical transaction](https://basescan.org/tx/0xd604bcdc28489273a6335f60fb8288ddbe833b782ef74b4a088bc96aacf6d536) anchors blocks 73,743,164–73,767,163. When the selected window is quiet the chart defaults to this labeled historical range. The headline counters always use the selected window. No causal attribution is inferred.
+- [Historical transaction](https://basescan.org/tx/0xd604bcdc28489273a6335f60fb8288ddbe833b782ef74b4a088bc96aacf6d536) anchors blocks 73,743,164–73,767,163. The chart defaults to live blocks even during quiet periods. Select the historical range explicitly for comparison. The headline counters always use the selected window. No causal attribution is inferred.
 - A task can have several reports. Counts can cross window boundaries. Neither events nor selection establish uptime. RPCs may lag, rate-limit, omit events or reflect a reorganization. No independent consensus check is performed.
 - [PublicNode](https://base-rpc.publicnode.com) and [Base](https://mainnet.base.org) receive public queries. Transaction hashes appear in request URLs and may appear in access logs. Never enter credentials. No wallet, database, signing or paid issuance is used.
 

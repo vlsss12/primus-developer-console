@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import {
   LayoutDashboard,
   Network,
@@ -29,13 +29,31 @@ function Dashboard() {
   const [width, setWidth] = useState("6000"),
     [rev, refresh] = useState(0);
   const { s, error, pending } = useData(width + ":" + rev);
-  useEffect(() => {
-    const timer = setInterval(() => {
-      if (!document.hidden) refresh((n) => n + 1);
-    }, 60000);
-    return () => clearInterval(timer);
-  }, []);
   const hist = width === "incident";
+  const [manual, retryHistory] = useState(0);
+  const loading = useRef(pending);
+  useEffect(() => {
+    loading.current = pending;
+  }, [pending]);
+  useEffect(() => {
+    if (hist) return;
+    const tick = () => {
+      if (!document.hidden && !loading.current) refresh((n) => n + 1);
+    };
+    let timer = window.setInterval(tick, 20_000);
+    const resume = () => {
+      clearInterval(timer);
+      if (!document.hidden) {
+        tick();
+        timer = window.setInterval(tick, 20_000);
+      }
+    };
+    document.addEventListener("visibilitychange", resume);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", resume);
+    };
+  }, [width, hist, manual]);
   return (
     <>
       <div className="spread heading">
@@ -53,6 +71,13 @@ function Dashboard() {
                 ? "Snapshot unavailable"
                 : "Loading snapshot…"}
           </small>
+          {!hist && (
+            <small>
+              Auto-refresh · 20s
+              {s && " · Block " + s.to.toLocaleString("en-US")}
+              {pending && s ? " · Updating…" : ""}
+            </small>
+          )}
         </div>
         <div className="actions">
           <select
@@ -73,7 +98,10 @@ function Dashboard() {
             aria-label="Refresh"
             disabled={pending}
             title="Refresh"
-            onClick={() => refresh((n) => n + 1)}
+            onClick={() => {
+              refresh((n) => n + 1);
+              retryHistory((n) => n + 1);
+            }}
           >
             <RefreshCw className={pending ? "spin" : ""} size={16} />
           </button>
@@ -91,7 +119,7 @@ function Dashboard() {
             ) : page === "/reports" ? (
               <Reports s={s} />
             ) : (
-              <Overview key={width} s={s} rev={rev} />
+              <Overview key={width} s={s} rev={manual} />
             )}
             <Range s={s} />
           </>
