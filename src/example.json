@@ -1,0 +1,18 @@
+{
+  "recipient": "GpXg4mC9WjBzYS9qHCFu1uuxm9qRPmyhfivNnUo99YiR",
+  "request": {
+    "url": "https://developers.google.com/_d/profile/user",
+    "header": "",
+    "method": "POST",
+    "body": ""
+  },
+  "reponseResolve": [{ "keyName": "2", "parseType": "", "parsePath": "$[2]" }],
+  "data": "{\"2\":\"abc@gmail.com\"}",
+  "attConditions": "[{\"op\":\"REVEAL_STRING\",\"field\":\"$[2]\"}]",
+  "timestamp": 1753839065297,
+  "additionParams": "{\"redPacketInfo\":{\"checkParams\":[1,\"google account\"],\"reType\":1,\"id\":\"0x53c51c24e2d85aa4aa6ca58c096d82fdcc268264daa5b6852c2e907caa671770\"},\"algorithmType\":\"proxytls\"}",
+  "attestors": [{ "attestorAddr": "", "url": "https://primuslabs.xyz" }],
+  "signatures": [
+    "0x9f61d6d12887d5a3d4a4d4919d3cf8ba43caef3d2f570fbc833d94594b97504b2e3b916f89499b5de97e9d7591fdc3382539e94aef6abb028f6bd2b7a0e6e2511c"
+  ]
+}
