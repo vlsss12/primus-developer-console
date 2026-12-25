@@ -49,6 +49,10 @@ The API uses fixed endpoints, checks chain ID 8453 and limits log responses to 5
 
 The [JS SDK](https://github.com/primus-labs/zktls-js-sdk) 0.3.16 runs verifyAttestation locally for the supported single-signature shape, with a 150,000 character limit. The [public test fixture](https://github.com/primus-labs/zktls-js-sdk/blob/main/test/index.test.ts) and a modified copy both produce a signature mismatch. They exercise rejection. No positive production proof is bundled or claimed. A matching signature still needs application-specific source, field, freshness and recipient checks. The [Core SDK](https://github.com/primus-labs/zktls-core-sdk) 0.3.9 is documented for backend integration only. See [Primus docs](https://docs.primuslabs.xyz/) and [Dev Hub](https://dev.primuslabs.xyz/).
 
+## Optional DevHub demo
+
+See [the manual DevHub template test](docs/DEVHUB.md) for the dedicated synthetic JSON source and how to inspect a resulting attestation in the existing SDK Lab. The source and test checklist are prepared locally; no positive proof is generated or claimed by this revision. The core console remains read-only.
+
 ## Run locally
 
 Use Node 24 and npm. No environment variables are required.

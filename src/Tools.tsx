@@ -214,6 +214,31 @@ export function Lab() {
         </p>
       </section>
       <section>
+        <h2>DevHub demo · manual, opt-in</h2>
+        <p>
+          Use an intentionally synthetic fixture to create and test a template
+          in the official Developer Hub, then independently inspect the resulting
+          public attestation here. The console never issues proofs or signs payments.
+        </p>
+        <p>
+          <Link href="https://dev.primuslabs.xyz/">Developer Hub</Link>
+          {" · "}
+          <Link href="https://youtu.be/WzHmhhM8HgM">Official tutorial</Link>
+          {" · "}
+          <Link href="/devhub-fixture.json">Synthetic JSON source</Link>
+        </p>
+        <ol>
+          <li>Create a private GET template for the deployed synthetic source.</li>
+          <li>Manually test the exact selected fields in the official extension.</li>
+          <li>Paste only a non-sensitive attestation into the local signature checker above.</li>
+        </ol>
+        <p>
+          The static source and this checklist are not evidence of a genuine
+          attestation. Check source, fields, recipient, timestamp and template
+          context separately before reporting success.
+        </p>
+      </section>
+      <section>
         <h2>Integration reference</h2>
         <p>
           <Link href={sources.sdk}>JS SDK 0.3.16</Link> · Browser signature

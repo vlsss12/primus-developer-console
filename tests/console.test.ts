@@ -6,6 +6,8 @@ import { task, aggregate, diagnosis, type Snap } from "../src/model";
 import handler from "../api/network";
 import { validate } from "../src/proof";
 import fixture from "../src/example.json";
+import demoFixture from "../public/devhub-fixture.json";
+
 const tx = "0x" + "aa".repeat(32),
   node = "0x" + "bb".repeat(20);
 function log(sub: boolean) {
@@ -96,4 +98,13 @@ test("API integration rejects invalid keys and fails over without inventing zero
     globalThis.fetch = original;
     srv.close();
   }
+});
+
+test("DevHub example source has only fixed synthetic labels", () => {
+  assert.deepEqual(demoFixture, {
+    project: "Primus Developer Console",
+    demo: "sdk-lab-v1",
+    mode: "synthetic",
+    version: "1",
+  });
 });
